@@ -1,148 +1,64 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { FiArrowUpRight, FiArrowRight, FiArrowLeft, FiMenu, FiX, FiCheck, FiGlobe, FiSmartphone, FiLayers, FiShoppingBag, FiLayout, FiCode, FiExternalLink } from "react-icons/fi";
 import "./App.css";
-import divney from "./assets/divney.png";
-import lynktik from "./assets/lynktik.png";
-import portfolio from "./assets/portfolio.png";
+import registration from "./assets/veleety-incorporation-announcement.png";
+import promo from "./assets/veleety-business-website-promo.png";
+import dvg from "./assets/dvg-global-homepage.png";
+import social from "./assets/social-publishing.png";
+import learning from "./assets/learning-hub.png";
+import fastdash from "./assets/fastdash-dashboard.png";
+import adcPrep from "./assets/adcoties-prep-dashboard.png";
+import adcAdmin from "./assets/adcoties-admin-demo.png";
+import avenor from "./assets/avenor-estates-homepage.png";
+import kavora from "./assets/kavora-minerals-homepage.png";
+import northwell from "./assets/northwell-coaching-homepage.png";
+import formHue from "./assets/form-and-hue-homepage.png";
+import weather from "./assets/sunny-yola-weather-dashboard.png";
 import serviceHub from "./assets/serviceHub.png";
 import srms from "./assets/srms.png";
-import weather from "./assets/weather-app.png";
 import wirelay from "./assets/wirelay.png";
-import brandWebsite from "./assets/reviews/brand-website.jpg";
-import customerTrust from "./assets/reviews/customer-trust.jpg";
-import designFeedback from "./assets/reviews/design-feedback.jpg";
-import easierEnquiries from "./assets/reviews/easier-enquiries.jpg";
-import productBrowsing from "./assets/reviews/product-browsing.jpg";
-import websiteOrders from "./assets/reviews/website-orders.jpg";
+import review1 from "./assets/reviews/brand-website.jpg";
+import review2 from "./assets/reviews/customer-trust.jpg";
+import review3 from "./assets/reviews/design-feedback.jpg";
+import review4 from "./assets/reviews/easier-enquiries.jpg";
+import review5 from "./assets/reviews/product-browsing.jpg";
+import review6 from "./assets/reviews/website-orders.jpg";
 
-const email = "jpatience549@gmail.com";
+const SELAR = "https://selar.com/xhq4299d1v";
+const reviews = [[review1,"Professional online presence"],[review2,"Building customer trust"],[review3,"Design feedback"],[review4,"Easier customer enquiries"],[review5,"Product discovery"],[review6,"Website orders"]];
 const projects = [
-  { title: "Deravin Global", category: "Business websites", kind: "Client project", image: divney, description: "A responsive corporate website for a UK-based company, bringing its services, founder story and contact information together.", delivered: "Corporate web presence · Responsive layouts · Service pages", note: "Archived screenshot showing the client’s earlier Divney branding." },
-  { title: "Veleety", category: "Digital products", kind: "Founder-led product", image: lynktik, description: "A creator platform that brings content creation and creator tools together. Built and developed under Veleety Limited.", delivered: "Creator tools · User-facing product · Web application", note: "Early product screenshot from its former Lynktik identity.", demo: "https://www.veleety.com/" },
-  { title: "Service Hub", category: "Digital products", kind: "Software project", image: serviceHub, description: "A platform designed to connect customers with phone repair and maintenance technicians.", delivered: "Service discovery · Booking workflows", github: "https://github.com/fatieeeaminuuu/MIH-project.git" },
-  { title: "Portfolio Website", category: "Business websites", kind: "Personal project", image: portfolio, description: "A responsive digital portfolio for communicating expertise and showcasing selected work.", delivered: "Responsive layout · Project gallery", github: "https://github.com/patience9090/portfolio" },
-  { title: "Student Record Management", category: "Engineering", kind: "Software project", image: srms, description: "A full-stack system with authentication, profiles and student records management.", delivered: "Authentication · Records management · REST APIs", github: "https://github.com/IT-Climax/it_farms.git" },
-  { title: "Weather App", category: "Engineering", kind: "Software project", image: weather, description: "A responsive weather application displaying weather updates and forecasts.", delivered: "API integration · Responsive UI", github: "https://github.com/patience9090/weather_app.git" },
-  { title: "WiRelay", category: "Engineering", kind: "In development", image: wirelay, description: "A Windows and Android application exploring Wi-Fi sharing without a traditional hotspot.", delivered: "Desktop and mobile development", github: "https://github.com/patience9090/WiRelay" }
+ {name:"Veleety",type:"Products",label:"Flagship product · Feature previews",images:[social,learning],text:"A creator platform bringing content creation, publishing and learning tools into one workspace.",url:"https://www.veleety.com/"},
+ {name:"Deravin Global",type:"Websites",label:"Client website",images:[dvg],text:"A corporate web presence showcasing the company's services and founder."},
+ {name:"Adcoties",type:"Products",label:"Education product preview",images:[adcPrep,adcAdmin],text:"A student learning experience and accompanying administration interface."},
+ {name:"FastDash",type:"Products",label:"Product dashboard preview",images:[fastdash],text:"A dashboard concept for discovering and managing meal orders."},
+ {name:"Avenor Estates",type:"Concepts",label:"Real estate · Design concept",images:[avenor],text:"An editorial homepage concept for a real estate brand."},
+ {name:"Kavora Minerals",type:"Concepts",label:"Mining · Design concept",images:[kavora],text:"A corporate homepage concept for a minerals company."},
+ {name:"Northwell Coaching",type:"Concepts",label:"Coaching · Design concept",images:[northwell],text:"An approachable professional coaching website concept."},
+ {name:"Form & Hue",type:"Concepts",label:"Creative studio · Design concept",images:[formHue],text:"A bold but minimal website concept for a design studio."},
+ {name:"Sunny Yola",type:"Engineering",label:"Weather dashboard design",images:[weather],text:"A weather dashboard interface with local forecast information."},
+ {name:"Service Hub",type:"Engineering",label:"Software project",images:[serviceHub],text:"A platform designed to connect customers with technicians."},
+ {name:"Student Record Management",type:"Engineering",label:"Software project",images:[srms],text:"A student records system with authentication and records management."},
+ {name:"WiRelay",type:"Engineering",label:"In development",images:[wirelay],text:"A Windows and Android application exploring Wi-Fi sharing."}
 ];
-
-const services = [
-  { title: "Business websites", text: "A professional online presence that clearly explains your services, establishes credibility and makes it easy for customers to reach you." },
-  { title: "Landing pages", text: "Focused pages for campaigns, launches and offers, with a clear customer journey and prominent calls to action." },
-  { title: "E-commerce websites", text: "Online storefronts designed around product discovery, clear product information and a straightforward buying experience." },
-  { title: "Custom software", text: "Web applications, dashboards, APIs and digital products built around your business requirements." }
+const services=[
+ {icon:FiGlobe,name:"Business websites",text:"Establish credibility and give customers a place to discover what you do.",items:["Custom responsive pages","Services, about & contact pages","Search-friendly structure"]},
+ {icon:FiLayout,name:"Portfolio & landing pages",text:"Present your expertise or turn an offer into a focused customer journey.",items:["Personal or company portfolios","Campaign-ready landing pages","Calls to action & enquiry links"]},
+ {icon:FiShoppingBag,name:"E-commerce development",text:"Give your customers a smooth, convenient way to discover and buy products.",items:["Product catalogue & listings","Cart and payment integration","Order management features"]},
+ {icon:FiLayers,name:"Web application development",text:"Create digital tools to manage your operations or launch a new product.",items:["Dashboards & user accounts","Backend APIs & databases","Authentication & integrations"]},
+ {icon:FiSmartphone,name:"Mobile app development",text:"Build mobile-first experiences designed around your users' needs.",items:["Mobile app interfaces","Android & cross-platform solutions","Backend and API integration"]},
+ {icon:FiCode,name:"Custom software development",text:"Translate unique business workflows into practical, maintainable software.",items:["Requirements & workflow design","Full-stack development","Testing & handover"]}
 ];
-const filters = ["Featured", "All", "Business websites", "Digital products", "Engineering"];
-const featured = projects.slice(0, 4);
-const testimonials = [
-  {
-    id: "easier-enquiries",
-    quote: "Having a website has made it so much easier for potential customers to discover my services and send enquiries without waiting for me to respond on social media. I wish I had done this sooner 🙏 🙏",
-    screenshot: easierEnquiries,
-  },
-  {
-    id: "brand-website",
-    quote: "For the longest time, I depended entirely on social media to promote my business. Now I have a professional online space that belongs to my brand.",
-    screenshot: brandWebsite,
-  },
-  {
-    id: "product-browsing",
-    quote: "No more answering the same questions about prices and available products every day! 😂 Customers can now browse my products directly on my website. This is exactly what my business needed. Thank youuuu veleety team",
-    screenshot: productBrowsing,
-  },
-  {
-    id: "customer-trust",
-    quote: "Before getting my website, I struggled to convince potential customers that my business was legitimate. Now I can confidently send them my website link, and everything they need to know is right there!",
-    screenshot: customerTrust,
-  },
-  {
-    id: "website-orders",
-    quote: "It's been a month since I got a business website\nAnd let me tell you people have been placing orders from me. I'm so overwhelmed.\nAll I can say is thank you so much for your wonderful work",
-    screenshot: websiteOrders,
-  },
-  {
-    id: "design-feedback",
-    quote: "This beats my imagination\nI love the color\nIt came out well",
-    screenshot: designFeedback,
-  },
-];
-
-function Contact() {
-  const [state, setState] = useState({ type: "", message: "" });
-  async function submit(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    setState({ type: "sending", message: "Sending your enquiry…" });
-    try {
-      const response = await fetch("https://formspree.io/f/mgojybzv", { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-      if (!response.ok) throw new Error("Submission failed");
-      form.reset();
-      setState({ type: "success", message: "Thank you. Your enquiry has been sent." });
-    } catch {
-      setState({ type: "error", message: "We couldn't send your enquiry. Please try again or contact us by email." });
-    }
-  }
-  return <section id="contact" className="contact section"><div className="wrap contact-grid">
-    <div><p className="eyebrow light">START A PROJECT</p><h2>Let's build something that works for your business.</h2><p>Tell us what you need, your preferred timeline and your budget. We'll discuss the right approach before you commit.</p><a className="contact-email" href={`mailto:${email}`}>{email}</a><p className="small">Based in Nigeria · Working with clients remotely</p></div>
-    <form className="inquiry" onSubmit={submit}>
-      <div className="form-row"><label>Your name<input name="name" autoComplete="name" required /></label><label>Email address<input name="email" type="email" autoComplete="email" required /></label></div>
-      <label>What do you need?<select name="subject" required defaultValue=""><option value="" disabled>Select a service</option>{services.map(s=><option key={s.title}>{s.title}</option>)}<option>Other / collaboration</option></select></label>
-      <label>Tell us about your project<textarea name="message" rows="5" required placeholder="Your goals, timeline and estimated budget" /></label>
-      <button className="button primary" disabled={state.type==="sending"}>{state.type==="sending"?"Sending…":"Send project enquiry"}</button>
-      {state.message && <p role="status" className={`form-message ${state.type}`}>{state.message}</p>}
-    </form>
-  </div></section>;
-}
-
-export default function App() {
-  const [filter, setFilter] = useState("Featured");
-  const [selected, setSelected] = useState(null);
-  const [menu, setMenu] = useState(false);
-  const dialog = useRef(null);
-  const visible = filter === "Featured" ? featured : filter === "All" ? projects : projects.filter(p=>p.category===filter);
-  const links = [["Work","#projects"],["Services","#services"],["Reviews","#testimonials"],["Process","#process"],["About","#about"]];
-  function openProject(project) { flushSync(() => setSelected(project)); dialog.current.showModal(); }
-  return <>
-    <a className="skip" href="#main">Skip to content</a>
-    <header className="header"><div className="wrap nav">
-      <a href="#home" className="brand" aria-label="Patience Joseph, home"><span className="brand-mark">pj.</span><span>Patience<span className="brand-last"> Joseph</span></span></a>
-      <button className="menu-toggle" aria-label={menu?"Close navigation":"Open navigation"} aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?"Close":"Menu"}</button>
-      <nav className={menu?"nav-links open":"nav-links"} aria-label="Main navigation">{links.map(([label,href])=><a key={href} href={href} onClick={()=>setMenu(false)}>{label}</a>)}<a className="button primary mobile-cta" href="#contact" onClick={()=>setMenu(false)}>Start a project</a></nav>
-      <a className="button primary desktop-cta" href="#contact">Start a project</a>
-    </div></header>
-    <main id="main">
-    <section id="home" className="hero"><div className="wrap hero-grid">
-      <div className="hero-copy"><p className="eyebrow">WEBSITE & SOFTWARE DEVELOPMENT</p><h1>Websites and software built for <em>real businesses.</em></h1><p className="hero-intro">We design and develop websites and software that communicate your value, make your business easier to discover, and turn ideas into usable products.</p><div className="actions"><a className="button primary" href="#projects">Explore our work</a><a className="button secondary" href="#contact">Discuss your project</a></div><p className="byline">Founder-led by Patience Joseph · Veleety Limited</p></div>
-      <div className="hero-art"><div className="browser-frame"><div className="frame-bar"><span></span><span></span><span></span><small>Selected work</small></div><img src={divney} alt="Archived screenshot of Deravin Global's corporate website" /></div><div className="hero-caption"><div><strong>Deravin Global</strong><span>Corporate website · Archived project preview</span></div><button className="text-link" onClick={()=>openProject(projects[0])}>View project</button></div></div>
-    </div></section>
-    <div className="proof"><div className="wrap proof-inner"><div><strong>Real project previews</strong><span>Explore actual work, not stock designs.</span></div><div><strong>Founder-led development</strong><span>Direct communication throughout your project.</span></div><div><strong>End-to-end solutions</strong><span>From design to working software.</span></div></div></div>
-    <section id="projects" className="section work"><div className="wrap"><div className="section-head"><div><p className="eyebrow">SELECTED WORK</p><h2>See what's been built.</h2></div><p>Explore client work, founder-led products and engineering projects. Each preview uses actual project imagery.</p></div>
-      <div className="filters" aria-label="Filter projects">{filters.map(item=><button key={item} aria-pressed={filter===item} onClick={()=>setFilter(item)}>{item}</button>)}</div>
-      <div className="project-grid">{visible.map(project=><article className="project" key={project.title}><button className="project-image" onClick={()=>openProject(project)} aria-label={`View ${project.title} project`}><img src={project.image} alt={`${project.title} project screenshot`} loading="lazy" /></button><div className="project-info"><p className="project-meta">{project.kind} · {project.category}</p><h3>{project.title}</h3><p>{project.description}</p><div className="project-links"><button className="text-link" onClick={()=>openProject(project)}>View project</button>{project.demo&&<a href={project.demo} target="_blank" rel="noreferrer">Visit website</a>}</div></div></article>)}</div>
-    </div></section>
-    <section id="services" className="section services"><div className="wrap"><div className="section-head"><div><p className="eyebrow">WHAT WE DO</p><h2>Built around your goals.</h2></div><p>From a first website to a full digital product, choose the support that fits your business.</p></div><div className="services-grid">{services.map(service=><article key={service.title}><h3>{service.title}</h3><p>{service.text}</p><a href="#contact" className="text-link">Discuss this service</a></article>)}</div></div></section>
-    <section id="testimonials" className="section testimonials" aria-labelledby="testimonials-heading">
-      <div className="wrap">
-        <p className="eyebrow">CLIENT REVIEWS</p>
-        <h2 id="testimonials-heading">What clients say.</h2>
-        <div className="services-grid">
-          {testimonials.map(({ id, quote, screenshot }) => (
-            <article key={id}>
-              <blockquote id={id}>{quote}</blockquote>
-              <a className="text-link" href={screenshot} target="_blank" rel="noreferrer" aria-describedby={id}>
-                View original screenshot
-              </a>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-    <section id="process" className="section"><div className="wrap"><div className="section-head"><div><p className="eyebrow">HOW WE WORK</p><h2>Know what to expect.</h2></div><p>A clear project process from initial enquiry to launch.</p></div><div className="process-grid">{[["Discover","Discuss your requirements, goals, scope and budget."],["Design","Agree on the layout, content direction and user experience."],["Build & review","Develop the site and review the agreed features together."],["Launch & handover","Prepare the agreed deliverables and discuss ongoing support."]].map(([title,desc],i)=><article key={title}><span className="step">0{i+1}</span><h3>{title}</h3><p>{desc}</p></article>)}</div></div></section>
-    <section id="about" className="section about"><div className="wrap about-grid"><div><p className="eyebrow">MEET THE FOUNDER</p><h2>Real expertise behind the work.</h2></div><div><h3>Patience Joseph</h3><p>Software engineer, full-stack developer and founder of Veleety Limited. My work spans responsive websites, digital products, REST APIs and cross-platform software. I combine hands-on development with a focus on business needs and usable experiences.</p><div className="founder-links"><a href="https://www.veleety.com/" target="_blank" rel="noreferrer">Veleety Limited</a><a href="https://github.com/patience9090" target="_blank" rel="noreferrer">GitHub</a><a href="https://linkedin.com/in/patience-joseph-a24900324" target="_blank" rel="noreferrer">LinkedIn</a></div><details id="skills"><summary>Technical expertise & professional opportunities</summary><p>React, Next.js, JavaScript, Node.js, Express, FastAPI, Python, PostgreSQL, MongoDB, REST APIs, C#/.NET and Git. Open to relevant engineering collaborations and remote roles.</p></details></div></div></section>
-    <section className="section faq"><div className="wrap faq-grid"><div><p className="eyebrow">QUESTIONS</p><h2>Before you get started.</h2></div><div>{[["How much does a website cost?","Pricing depends on the project scope, features and deliverables. Share your requirements so we can discuss the appropriate package."],["What is included in my project?","The agreed scope, design, functionality, revisions and handover details are discussed before work starts."],["Can I see previous work?","Yes. The selected work section contains real project screenshots and links where available."],["Do you work with international clients?","Yes. Project discussions and delivery can be handled remotely."]].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
-    <Contact />
-    </main>
-    <footer><div className="wrap footer"><a href="#home" className="brand"><span className="brand-mark">pj.</span><span>Patience Joseph</span></a><p>© {new Date().getFullYear()} Patience Joseph · Founder of Veleety Limited</p><a href="#projects">Explore our work</a></div></footer>
-    <dialog ref={dialog} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}} aria-label={selected?.title || "Project details"}>{selected&&<div className="dialog-inner"><button className="close" onClick={()=>dialog.current.close()} aria-label="Close project details">×</button><img src={selected.image} alt={`${selected.title} full project screenshot`} /><div className="dialog-copy"><p className="project-meta">{selected.kind}</p><h2>{selected.title}</h2><p>{selected.description}</p><h3>Project deliverables / scope</h3><p>{selected.delivered}</p>{selected.note&&<p className="small">{selected.note}</p>}<div className="project-links">{selected.demo&&<a href={selected.demo} target="_blank" rel="noreferrer">Visit website</a>}{selected.github&&<a href={selected.github} target="_blank" rel="noreferrer">Source on GitHub</a>}<a href="#contact" onClick={()=>dialog.current.close()} className="text-link">Discuss a similar project</a></div></div></div>}</dialog>
-  </>;
-}
+const routes=[["Home","/"],["Our Work","/work"],["Services","/services"],["Products","/products"],["About Us","/about"]];
+function Link({to,children,className="",...props}){return <a href={"#"+to} className={className} {...props}>{children}</a>}
+function Buy({children="Get your website",className=""}){return <a className={"button primary "+className} href={SELAR} target="_blank" rel="noreferrer">{children}<FiArrowUpRight aria-hidden="true"/></a>}
+function Head({label,title,children}){return <div className="section-head"><div><p className="eyebrow">{label}</p><h2>{title}</h2></div>{children&&<p>{children}</p>}</div>}
+function Hero({open}){return <section className="hero"><div className="wrap hero-grid"><div className="hero-copy"><div className="credential"><FiCheck/> CAC registered company</div><h1>Build with <em>confidence.</em></h1><p>We design and develop clean, modern websites, web applications and software that help businesses build credibility and serve their customers.</p><div className="actions"><Link to="/work" className="button primary">View our work <FiArrowRight/></Link><Buy className="outline">Get your website</Buy></div><div className="legal-line"><span className="dot"/> Veleety Limited · Incorporated 10 December 2026</div></div><button className="registration" onClick={()=>open(registration,"Veleety Limited incorporation announcement")} aria-label="Enlarge Veleety incorporation announcement"><img src={registration} alt="Veleety Limited incorporation announcement showing the CAC certificate" fetchPriority="high"/><span>View incorporation document <FiExternalLink/></span></button></div></section>}
+function Work({all=false,productsOnly=false,open}){const [filter,setFilter]=useState("All");let list=productsOnly?projects.filter(p=>p.type==="Products"):all?projects.filter(p=>filter==="All"||p.type===filter):projects.slice(0,4);return <section className="section work" id="projects"><div className="wrap"><Head label={productsOnly?"OUR PRODUCTS":"OUR WORK"} title={productsOnly?"Products we are building.":"See what we've built."}>{productsOnly?"Explore our own digital product initiatives and interface previews.":"Explore real project work, software previews and original design concepts."}</Head>{all&&!productsOnly&&<div className="filters">{["All","Websites","Products","Concepts","Engineering"].map(x=><button key={x} aria-pressed={filter===x} onClick={()=>setFilter(x)}>{x}</button>)}</div>}<div className="project-grid">{list.map(p=><article className={"project "+(p.name==="Veleety"?"flagship":"")} key={p.name}><button className="project-image" onClick={()=>open(p.images[0],p.name,p.images)} aria-label={"Preview "+p.name}><img src={p.images[0]} alt={p.name+" screenshot"} loading="lazy"/><span className="image-arrow"><FiArrowUpRight/></span></button><div className="project-info"><p className="project-meta">{p.label}</p><h3>{p.name}</h3><p>{p.text}</p><div className="project-links"><button className="text-link" onClick={()=>open(p.images[0],p.name,p.images)}>View details <FiArrowRight/></button>{p.url&&<a href={p.url} target="_blank" rel="noreferrer">Visit website <FiArrowUpRight/></a>}</div></div></article>)}</div>{!all&&!productsOnly&&<Link to="/work" className="button outline section-cta">Explore all projects <FiArrowRight/></Link>}</div></section>}
+function Services(){return <section className="section services" id="services"><div className="wrap"><Head label="WHAT WE DO" title="Built for your business.">From your first website to a complex software product, we make the technology work for you.</Head><div className="services-grid">{services.map(s=><article key={s.name}><s.icon className="service-icon"/><h3>{s.name}</h3><p>{s.text}</p><ul>{s.items.map(i=><li key={i}><FiCheck/>{i}</li>)}</ul></article>)}</div><Buy className="section-cta">Explore the website offer</Buy></div></section>}
+function Offer(){return <section className="section offer"><div className="wrap offer-grid"><div><p className="eyebrow">CURRENT WEBSITE OFFER</p><h2>Give your business a website customers can trust.</h2><p>Get a professionally designed business website with a custom layout, mobile-friendly experience and enquiry options.</p><div className="price">₦200,000</div><div className="offer-note"><span className="dot"/> Limited-time offer · Ending soon</div><Buy>Grab your website</Buy></div><img src={promo} alt="Veleety website development offer, ₦200,000" loading="lazy"/></div></section>}
+function Reviews({open}){const track=useRef(null);const [paused,setPaused]=useState(false);const [playing,setPlaying]=useState(()=>!window.matchMedia("(prefers-reduced-motion: reduce)").matches);function move(dir){const el=track.current;if(!el)return;const card=el.querySelector("button");const step=(card?.offsetWidth||300)+16;const max=el.scrollWidth-el.clientWidth;if(dir>0&&el.scrollLeft>=max-5){el.scrollTo({left:0,behavior:"smooth"});return;}if(dir<0&&el.scrollLeft<=5){el.scrollTo({left:max,behavior:"smooth"});return;}el.scrollBy({left:dir*step,behavior:"smooth"})}useEffect(()=>{if(paused||!playing)return;const timer=setInterval(()=>move(1),4200);return()=>clearInterval(timer)},[paused,playing]);return <section className="section reviews" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocusCapture={()=>setPaused(true)} onBlurCapture={()=>setPaused(false)}><div className="wrap"><Head label="CLIENT REVIEWS" title="What people are saying.">Feedback shared by clients about their website experiences.</Head><div className="review-track" ref={track} tabIndex="0" aria-label="Client reviews">{reviews.map(([image,label])=><button className="review-card" key={label} onClick={()=>open(image,label)}><img src={image} alt={label+" — client feedback screenshot"} loading="lazy"/><span>{label} <FiArrowUpRight/></span></button>)}</div><div className="carousel-controls"><button onClick={()=>move(-1)} aria-label="Previous review"><FiArrowLeft/></button><button onClick={()=>move(1)} aria-label="Next review"><FiArrowRight/></button><button className="pause" onClick={()=>setPlaying(!playing)}>{playing?"Pause":"Play"}</button></div></div></section>}
+function About(){return <section className="section about"><div className="wrap about-grid"><div><p className="eyebrow">ABOUT US</p><h2>Good work starts with a clear purpose.</h2><p>Veleety Limited is a registered Nigerian technology company incorporated on 10 December 2026. We develop web experiences and digital products with a focus on usability, thoughtful design and practical business needs.</p><a className="text-link" href="https://www.veleety.com/" target="_blank" rel="noreferrer">Visit Veleety <FiArrowUpRight/></a></div><div className="founder"><p className="eyebrow">FOUNDER & CEO</p><h3>Patience Joseph</h3><p>I'm a software engineer, full-stack developer and founder of Veleety Limited. I bring together product strategy, interface design and software development to turn ideas into usable digital experiences.</p><p>My technical work spans responsive websites, web apps, APIs, databases and cross-platform software.</p><div className="project-links"><a href="https://linkedin.com/in/patience-joseph-a24900324" target="_blank" rel="noreferrer">LinkedIn <FiArrowUpRight/></a><a href="https://github.com/patience9090" target="_blank" rel="noreferrer">GitHub <FiArrowUpRight/></a></div></div></div></section>}
+function Why(){return <section className="section why"><div className="wrap"><Head label="WHY WORK WITH US" title="Thoughtful design. Practical engineering."/><div className="why-grid">{[["Design for real users","Clear layouts, responsive interfaces and customer-friendly journeys."],["Transparent communication","We discuss requirements and scope before work begins."],["Built with care","Maintainable development, review and agreed handover."]].map(([title,desc])=><article key={title}><FiCheck/><h3>{title}</h3><p>{desc}</p></article>)}</div></div></section>}
+function App(){const getRoute=()=>window.location.hash.replace(/^#/,"")||"/";const [route,setRoute]=useState(getRoute);const [menu,setMenu]=useState(false);const [modal,setModal]=useState(null);const [slide,setSlide]=useState(0);const dialog=useRef(null);useEffect(()=>{function onHash(){setRoute(getRoute());setMenu(false);window.scrollTo({top:0,behavior:"instant"})}window.addEventListener("hashchange",onHash);return()=>window.removeEventListener("hashchange",onHash)},[]);useEffect(()=>{const elements=document.querySelectorAll(".section");if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("revealed");observer.unobserve(entry.target)}}),{threshold:.07});elements.forEach(el=>{el.classList.add("reveal");observer.observe(el)});return()=>observer.disconnect()},[route]);function open(image,title,images=[image]){flushSync(()=>{setModal({title,images});setSlide(0)});dialog.current.showModal()}const home=route==="/"||!routes.some(([,r])=>r===route);return <><a className="skip" href="#main" onClick={e=>{e.preventDefault();document.getElementById("main")?.focus();document.getElementById("main")?.scrollIntoView()}}>Skip to content</a><header className="header"><div className="wrap nav"><Link to="/" className="brand"><span className="brand-mark">pj.</span><span>Patience Joseph<small>Founder of Veleety Limited</small></span></Link><button className="menu-toggle" aria-label={menu?"Close navigation":"Open navigation"} aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<FiX/>:<FiMenu/>}</button><nav className={menu?"nav-links open":"nav-links"} aria-label="Main navigation">{routes.map(([title,to])=><Link key={to} to={to} aria-current={route===to?"page":undefined}>{title}</Link>)}<Buy className="mobile-cta">Start a project</Buy></nav><Buy className="desktop-cta">Start a project</Buy></div></header><main id="main" tabIndex="-1">{home?<><Hero open={open}/><Work open={open}/><Services/><Offer/><Reviews open={open}/><Why/><About/></>:route==="/work"?<><Work all open={open}/><Reviews open={open}/></>:route==="/services"?<><Services/><Why/><Offer/></>:route==="/products"?<Work all productsOnly open={open}/>:<><About/><Why/><Reviews open={open}/></>}<section className="closing"><div className="wrap closing-inner"><div><p className="eyebrow">LET'S BUILD YOUR NEXT PROJECT</p><h2>Ready to get your business online?</h2></div><Buy>Grab my website</Buy></div></section></main><footer><div className="wrap footer"><Link to="/" className="brand"><span className="brand-mark">pj.</span><span>Patience Joseph<small>Veleety Limited · CAC registered</small></span></Link><div className="footer-links"><Link to="/work">Our work</Link><Link to="/services">Services</Link><a href="mailto:support@veleety.com">Email us</a></div><span>© {new Date().getFullYear()} Veleety Limited.</span></div></footer><dialog ref={dialog} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}} aria-label={modal?.title||"Image preview"}>{modal&&<div className="dialog-inner"><div className="dialog-header"><h3>{modal.title}</h3><button onClick={()=>dialog.current.close()} aria-label="Close image preview"><FiX/></button></div><img src={modal.images[slide]} alt={modal.title+" preview"}/>{modal.images.length>1&&<div className="modal-controls"><button onClick={()=>setSlide((slide+modal.images.length-1)%modal.images.length)} aria-label="Previous image"><FiArrowLeft/></button><span>{slide+1} / {modal.images.length}</span><button onClick={()=>setSlide((slide+1)%modal.images.length)} aria-label="Next image"><FiArrowRight/></button></div>}</div>}</dialog></>}
+export default App;
