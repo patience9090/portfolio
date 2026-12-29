@@ -3,4 +3,32 @@
 @media(max-width:950px){.wrap{width:calc(100% - 48px)}.hero-grid{gap:28px}.hero{padding:55px 0}.nav-links{gap:18px}.hero h1{font-size:44px}.section{padding:60px 0}.process-grid{grid-template-columns:repeat(2,1fr)}.contact-grid{gap:30px}.about-grid,.faq-grid{gap:30px}}
 @media(max-width:700px){.wrap{width:calc(100% - 32px)}.nav{height:65px}.desktop-cta{display:none}.menu-toggle{display:block;background:white;border:1px solid var(--line);padding:8px 13px;border-radius:7px;font-size:13px}.nav-links{display:none;position:absolute;top:65px;left:0;right:0;background:#fff;padding:20px 16px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.nav-links.open{display:flex}.mobile-cta{display:inline-flex}.hero-grid,.project-grid,.services-grid,.contact-grid,.about-grid,.faq-grid{grid-template-columns:1fr}.hero{padding:40px 0}.hero h1{font-size:clamp(35px,10vw,48px)}.hero-intro{font-size:14px}.hero-caption{align-items:start}.proof-inner{grid-template-columns:1fr;gap:14px;padding:20px 0}.proof-inner div:not(:last-child){border-bottom:1px solid var(--line);padding-bottom:12px}.section{padding:48px 0}.section-head{display:block;margin-bottom:22px}.section-head>p{margin-top:13px}.project-info{padding:18px}.project-grid{gap:18px}.services-grid article{padding:23px}.process-grid{gap:18px}.process-grid h3{font-size:20px}.inquiry{padding:19px}.form-row{grid-template-columns:1fr}.footer{flex-direction:column;align-items:flex-start;gap:13px}.actions .button{flex:1 1 145px}.filters{gap:6px}.filters button{padding:8px 10px}.contact-grid{gap:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-.testimonials h2{margin-bottom:26px}.testimonials blockquote{font-size:18px;line-height:1.7;margin:0 0 14px}.testimonials article p{font-size:13px;color:var(--muted)}
+.testimonials h2 {
+  margin-bottom: 26px;
+}
+
+.testimonials article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.testimonials blockquote {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.testimonials .text-link:hover,
+.testimonials .text-link:focus-visible {
+  text-decoration: underline;
+}
+
+@media (min-width: 951px) {
+  .testimonials .services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

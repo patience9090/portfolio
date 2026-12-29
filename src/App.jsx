@@ -8,6 +8,12 @@ import serviceHub from "./assets/serviceHub.png";
 import srms from "./assets/srms.png";
 import weather from "./assets/weather-app.png";
 import wirelay from "./assets/wirelay.png";
+import brandWebsite from "./assets/reviews/brand-website.jpg";
+import customerTrust from "./assets/reviews/customer-trust.jpg";
+import designFeedback from "./assets/reviews/design-feedback.jpg";
+import easierEnquiries from "./assets/reviews/easier-enquiries.jpg";
+import productBrowsing from "./assets/reviews/product-browsing.jpg";
+import websiteOrders from "./assets/reviews/website-orders.jpg";
 
 const email = "jpatience549@gmail.com";
 const projects = [
@@ -28,8 +34,38 @@ const services = [
 ];
 const filters = ["Featured", "All", "Business websites", "Digital products", "Engineering"];
 const featured = projects.slice(0, 4);
-// Add only approved, attributable client feedback. Hidden until real testimonials are available.
-const testimonials = [];
+const testimonials = [
+  {
+    id: "easier-enquiries",
+    quote: "Having a website has made it so much easier for potential customers to discover my services and send enquiries without waiting for me to respond on social media. I wish I had done this sooner 🙏 🙏",
+    screenshot: easierEnquiries,
+  },
+  {
+    id: "brand-website",
+    quote: "For the longest time, I depended entirely on social media to promote my business. Now I have a professional online space that belongs to my brand.",
+    screenshot: brandWebsite,
+  },
+  {
+    id: "product-browsing",
+    quote: "No more answering the same questions about prices and available products every day! 😂 Customers can now browse my products directly on my website. This is exactly what my business needed. Thank youuuu veleety team",
+    screenshot: productBrowsing,
+  },
+  {
+    id: "customer-trust",
+    quote: "Before getting my website, I struggled to convince potential customers that my business was legitimate. Now I can confidently send them my website link, and everything they need to know is right there!",
+    screenshot: customerTrust,
+  },
+  {
+    id: "website-orders",
+    quote: "It's been a month since I got a business website\nAnd let me tell you people have been placing orders from me. I'm so overwhelmed.\nAll I can say is thank you so much for your wonderful work",
+    screenshot: websiteOrders,
+  },
+  {
+    id: "design-feedback",
+    quote: "This beats my imagination\nI love the color\nIt came out well",
+    screenshot: designFeedback,
+  },
+];
 
 function Contact() {
   const [state, setState] = useState({ type: "", message: "" });
@@ -64,7 +100,7 @@ export default function App() {
   const [menu, setMenu] = useState(false);
   const dialog = useRef(null);
   const visible = filter === "Featured" ? featured : filter === "All" ? projects : projects.filter(p=>p.category===filter);
-  const links = [["Work","#projects"],["Services","#services"],["Process","#process"],["About","#about"]];
+  const links = [["Work","#projects"],["Services","#services"],["Reviews","#testimonials"],["Process","#process"],["About","#about"]];
   function openProject(project) { flushSync(() => setSelected(project)); dialog.current.showModal(); }
   return <>
     <a className="skip" href="#main">Skip to content</a>
@@ -85,7 +121,22 @@ export default function App() {
       <div className="project-grid">{visible.map(project=><article className="project" key={project.title}><button className="project-image" onClick={()=>openProject(project)} aria-label={`View ${project.title} project`}><img src={project.image} alt={`${project.title} project screenshot`} loading="lazy" /></button><div className="project-info"><p className="project-meta">{project.kind} · {project.category}</p><h3>{project.title}</h3><p>{project.description}</p><div className="project-links"><button className="text-link" onClick={()=>openProject(project)}>View project</button>{project.demo&&<a href={project.demo} target="_blank" rel="noreferrer">Visit website</a>}</div></div></article>)}</div>
     </div></section>
     <section id="services" className="section services"><div className="wrap"><div className="section-head"><div><p className="eyebrow">WHAT WE DO</p><h2>Built around your goals.</h2></div><p>From a first website to a full digital product, choose the support that fits your business.</p></div><div className="services-grid">{services.map(service=><article key={service.title}><h3>{service.title}</h3><p>{service.text}</p><a href="#contact" className="text-link">Discuss this service</a></article>)}</div></div></section>
-    {testimonials.length > 0 && <section id="testimonials" className="section testimonials"><div className="wrap"><p className="eyebrow">CLIENT FEEDBACK</p><h2>What clients say.</h2><div className="services-grid">{testimonials.map(t=><article key={t.name}><blockquote>{t.quote}</blockquote><p><strong>{t.name}</strong> · {t.project}</p></article>)}</div></div></section>}
+    <section id="testimonials" className="section testimonials" aria-labelledby="testimonials-heading">
+      <div className="wrap">
+        <p className="eyebrow">CLIENT REVIEWS</p>
+        <h2 id="testimonials-heading">What clients say.</h2>
+        <div className="services-grid">
+          {testimonials.map(({ id, quote, screenshot }) => (
+            <article key={id}>
+              <blockquote id={id}>{quote}</blockquote>
+              <a className="text-link" href={screenshot} target="_blank" rel="noreferrer" aria-describedby={id}>
+                View original screenshot
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
     <section id="process" className="section"><div className="wrap"><div className="section-head"><div><p className="eyebrow">HOW WE WORK</p><h2>Know what to expect.</h2></div><p>A clear project process from initial enquiry to launch.</p></div><div className="process-grid">{[["Discover","Discuss your requirements, goals, scope and budget."],["Design","Agree on the layout, content direction and user experience."],["Build & review","Develop the site and review the agreed features together."],["Launch & handover","Prepare the agreed deliverables and discuss ongoing support."]].map(([title,desc],i)=><article key={title}><span className="step">0{i+1}</span><h3>{title}</h3><p>{desc}</p></article>)}</div></div></section>
     <section id="about" className="section about"><div className="wrap about-grid"><div><p className="eyebrow">MEET THE FOUNDER</p><h2>Real expertise behind the work.</h2></div><div><h3>Patience Joseph</h3><p>Software engineer, full-stack developer and founder of Veleety Limited. My work spans responsive websites, digital products, REST APIs and cross-platform software. I combine hands-on development with a focus on business needs and usable experiences.</p><div className="founder-links"><a href="https://www.veleety.com/" target="_blank" rel="noreferrer">Veleety Limited</a><a href="https://github.com/patience9090" target="_blank" rel="noreferrer">GitHub</a><a href="https://linkedin.com/in/patience-joseph-a24900324" target="_blank" rel="noreferrer">LinkedIn</a></div><details id="skills"><summary>Technical expertise & professional opportunities</summary><p>React, Next.js, JavaScript, Node.js, Express, FastAPI, Python, PostgreSQL, MongoDB, REST APIs, C#/.NET and Git. Open to relevant engineering collaborations and remote roles.</p></details></div></div></section>
     <section className="section faq"><div className="wrap faq-grid"><div><p className="eyebrow">QUESTIONS</p><h2>Before you get started.</h2></div><div>{[["How much does a website cost?","Pricing depends on the project scope, features and deliverables. Share your requirements so we can discuss the appropriate package."],["What is included in my project?","The agreed scope, design, functionality, revisions and handover details are discussed before work starts."],["Can I see previous work?","Yes. The selected work section contains real project screenshots and links where available."],["Do you work with international clients?","Yes. Project discussions and delivery can be handled remotely."]].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
