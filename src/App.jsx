@@ -15,6 +15,11 @@ import avenor from "./assets/avenor-estates-homepage.png";
 import kavora from "./assets/kavora-minerals-homepage.png";
 import northwell from "./assets/northwell-coaching-homepage.png";
 import formHue from "./assets/form-and-hue-homepage.png";
+import harborwell from "./assets/harborwell-clinic-homepage.png";
+import maisonVela from "./assets/maison-vela-homepage.png";
+import solmere from "./assets/solmere-retreat-homepage.png";
+import atlasRoute from "./assets/atlasroute-logistics-homepage.png";
+import crestline from "./assets/crestline-academy-homepage.png";
 import weather from "./assets/sunny-yola-weather-dashboard.png";
 import serviceHub from "./assets/serviceHub.png";
 import srms from "./assets/srms.png";
@@ -39,6 +44,11 @@ const projects = [
  {name:"Kavora Minerals",type:"Websites",label:"Mining · Design concept",images:[kavora],text:"A corporate homepage concept for a minerals company."},
  {name:"Northwell Coaching",type:"Websites",label:"Coaching · Design concept",images:[northwell],text:"An approachable professional coaching website concept."},
  {name:"Form & Hue",type:"Websites",label:"Creative studio · Design concept",images:[formHue],text:"A bold but minimal website concept for a design studio."},
+ {name:"Harborwell Clinic",type:"Websites",label:"Healthcare · Design concept",images:[harborwell],text:"A clinic homepage that highlights the care team and puts appointment booking front and center."},
+ {name:"Maison Vela",type:"Websites",label:"Fashion · Design concept",images:[maisonVela],text:"A fashion storefront that pairs a full-width collection photograph with a simple invitation to shop."},
+ {name:"Solmere Retreat",type:"Websites",label:"Hospitality · Design concept",images:[solmere],text:"A boutique hotel homepage with a poolside room view and navigation for stays, experiences and dining."},
+ {name:"AtlasRoute Logistics",type:"Websites",label:"Logistics · Design concept",images:[atlasRoute],text:"A freight company homepage that brings quote requests and shipment tracking into the opening screen."},
+ {name:"Crestline Academy",type:"Websites",label:"Education · Design concept",images:[crestline],text:"An independent school homepage that introduces its learning community and highlights programs and admissions."},
  {name:"Sunny Yola",type:"Engineering",label:"Weather dashboard design",images:[weather],text:"A weather dashboard interface with local forecast information."},
  {name:"Service Hub",type:"Engineering",label:"Software project",images:[serviceHub],text:"A platform designed to connect customers with technicians."},
  {name:"Student Record Management",type:"Engineering",label:"Software project",images:[srms],text:"A student records system with authentication and records management."},
